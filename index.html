@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ĐỀ SỐ 06 - ĐỊA LÍ - CẦN THƠ 2024-2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap');
+:root{
+  --pri:#1b4332;--sec:#40916c;--acc:#d62828;--gold:#f4a261;
+  --bg:#f1f8f4;--card:#fff;--border:#b7d5c4;
+  --ok:#2d6a4f;--err:#c1121f;--warn:#e76f51;
+  --txt:#1a1a2e;--muted:#6c757d;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+
+/* START */
+.start-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+.start-card{background:#fff;border-radius:20px;padding:38px 34px;max-width:540px;width:100%;box-shadow:0 14px 40px rgba(27,67,50,.14);border-top:6px solid var(--pri);}
+.badge{display:inline-block;background:var(--sec);color:#fff;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:14px;}
+.start-card h1{font-family:'Merriweather',serif;font-size:1.45rem;color:var(--pri);line-height:1.35;margin-bottom:4px;}
+.start-card .sub{font-size:.82rem;color:var(--muted);margin-bottom:20px;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.info-box{background:var(--bg);border-radius:10px;padding:11px 14px;}
+.info-box .lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;}
+.info-box .val{font-size:.98rem;font-weight:800;color:var(--pri);}
+.rule-box{background:#e8f5e9;border-radius:10px;padding:13px 16px;font-size:.82rem;line-height:1.75;margin-bottom:22px;border-left:3px solid var(--sec);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;border:none;transition:all .15s;}
+.btn-pri{background:var(--pri);color:#fff;width:100%;font-size:1rem;padding:14px;}
+.btn-pri:hover{background:#0a2618;}
+.btn-out{background:transparent;border:2px solid var(--pri);color:var(--pri);}
+.btn-out:hover{background:var(--pri);color:#fff;}
+.btn-red{background:var(--acc);color:#fff;}
+.btn-red:hover{background:#9b1a1a;}
+
+/* HEADER */
+.hdr{background:var(--pri);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 3px 14px rgba(0,0,0,.22);}
+.hdr-info h2{font-size:.9rem;font-weight:800;}
+.hdr-info p{font-size:.68rem;opacity:.75;margin-top:1px;}
+.timer{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);border-radius:10px;padding:7px 15px;text-align:center;min-width:88px;}
+.timer .tlbl{font-size:.58rem;letter-spacing:1px;text-transform:uppercase;opacity:.7;}
+.timer .tval{font-size:1.35rem;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;}
+.timer.warn{border-color:var(--gold);background:rgba(244,162,97,.25);animation:blink 1s infinite;}
+.timer.danger{border-color:var(--acc);background:rgba(214,40,40,.25);animation:blink .6s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.prog{height:4px;background:#c8e6c9;}
+.prog-fill{height:4px;background:linear-gradient(90deg,var(--sec),#95d5b2);transition:width .4s;}
+
+/* CONTENT */
+.container{max-width:860px;margin:0 auto;padding:18px 14px 90px;}
+.sec-head{background:var(--pri);color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:800;font-size:.87rem;margin-top:26px;}
+.sec-sub{background:#e8f5e9;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.78rem;color:var(--muted);margin-bottom:12px;border:1px solid var(--border);border-top:none;line-height:1.6;}
+
+/* QUESTION */
+.qcard{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:15px 17px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s;}
+.qcard:hover{border-color:#74c69d;box-shadow:0 2px 10px rgba(27,67,50,.07);}
+.qcard.c-ok{border-color:var(--ok);background:#d8f3dc;}
+.qcard.c-err{border-color:var(--err);background:#fde8e8;}
+.qcard.c-par{border-color:var(--warn);background:#fff3e0;}
+.qhdr{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px;}
+.qnum{background:var(--pri);color:#fff;font-size:.67rem;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap;margin-top:2px;flex-shrink:0;}
+.qtxt{font-size:.88rem;font-weight:600;line-height:1.55;}
+
+/* MCQ */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+@media(max-width:520px){.opts{grid-template-columns:1fr;}}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;background:#fafffe;cursor:pointer;font-size:.82rem;font-family:'Nunito',sans-serif;text-align:left;transition:all .15s;line-height:1.45;}
+.opt:hover{border-color:var(--sec);background:#e8f5e9;}
+.opt.sel{border-color:var(--pri);background:#d8f3dc;font-weight:700;}
+.opt.ok{border-color:var(--ok)!important;background:#b7e4c7!important;}
+.opt.err{border-color:var(--err)!important;background:#fde8e8!important;}
+.opt-k{color:var(--pri);font-weight:800;min-width:17px;flex-shrink:0;}
+
+/* TRUE/FALSE */
+.tf-table{width:100%;border-collapse:collapse;margin-top:8px;border-radius:8px;overflow:hidden;border:1.5px solid var(--border);}
+.tf-table th{background:var(--pri);color:#fff;padding:7px 10px;font-size:.75rem;text-align:center;}
+.tf-table th:nth-child(2){text-align:left;}
+.tf-table td{padding:7px 10px;border-top:1px solid var(--border);font-size:.81rem;line-height:1.5;vertical-align:middle;}
+.tf-table td:nth-child(3),.tf-table td:nth-child(4){text-align:center;}
+.tf-table tr:nth-child(even) td{background:#f0faf4;}
+.tf-lbl{font-weight:800;background:#e8f5e9!important;width:30px;}
+.tf-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;font-weight:800;font-size:.78rem;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;display:inline-flex;align-items:center;justify-content:center;}
+.tf-btn:hover{border-color:var(--pri);}
+.tf-btn.d{border-color:var(--pri);background:var(--pri);color:#fff;}
+.tf-btn.s{border-color:var(--acc);background:var(--acc);color:#fff;}
+.tf-btn.tf-ok{border-color:var(--ok)!important;background:var(--ok)!important;color:#fff!important;}
+.tf-btn.tf-err{border-color:var(--err)!important;background:var(--err)!important;color:#fff!important;}
+
+/* INFO BLOCK */
+.info-blk{background:#f0faf4;border-left:3px solid var(--sec);padding:10px 13px;border-radius:0 8px 8px 0;font-size:.82rem;line-height:1.75;margin-bottom:11px;color:#1a1a2e;}
+
+/* SHORT */
+.short-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.short-inp{border:2px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.95rem;font-family:'Nunito',sans-serif;width:180px;transition:border-color .2s;}
+.short-inp:focus{outline:none;border-color:var(--pri);}
+.short-inp.ok{border-color:var(--ok);background:#d8f3dc;}
+.short-inp.err{border-color:var(--err);background:#fde8e8;}
+.hint{font-size:.8rem;font-weight:700;}
+.hint.ok{color:var(--ok);}
+.hint.err{color:var(--err);}
+
+/* EXPLANATION */
+.exp{margin-top:11px;padding:9px 13px;background:#fff9e6;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.8rem;line-height:1.65;display:none;}
+.exp.show{display:block;}
+
+/* CHARTS */
+.chart-box{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:14px;margin:10px 0 12px;}
+.chart-title{text-align:center;font-size:.79rem;font-weight:800;text-transform:uppercase;margin-bottom:2px;line-height:1.4;}
+.chart-src{text-align:center;font-size:.7rem;color:var(--muted);font-style:italic;margin-bottom:10px;}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:.76rem;}
+.leg-clr{width:14px;height:14px;border-radius:2px;flex-shrink:0;}
+
+/* DATA TABLE */
+.dtbl{width:100%;border-collapse:collapse;font-size:.8rem;margin:8px 0 4px;}
+.dtbl th{background:#d8f3dc;padding:6px 9px;border:1px solid var(--border);font-size:.77rem;text-align:center;}
+.dtbl td{padding:5px 9px;border:1px solid var(--border);text-align:center;}
+.dtbl td:first-child{text-align:left;}
+.dtbl tr:nth-child(even) td{background:#f0faf4;}
+
+/* FOOTER */
+.footer{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);padding:11px 18px;display:flex;justify-content:center;gap:12px;box-shadow:0 -2px 14px rgba(0,0,0,.1);border-top:1px solid var(--border);z-index:99;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:14px;}
+.modal-bg.show{display:flex;}
+.modal{background:#fff;border-radius:18px;padding:28px 26px;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.modal h2{font-family:'Merriweather',serif;font-size:1.25rem;color:var(--pri);margin-bottom:8px;}
+.score-big{font-size:2.8rem;font-weight:800;color:var(--pri);margin:10px 0;}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0;}
+.sc-box{background:var(--bg);border-radius:10px;padding:10px;text-align:center;}
+.sc-box .v{font-size:1.2rem;font-weight:800;color:var(--pri);}
+.sc-box .l{font-size:.7rem;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id="startWrap" class="start-wrap">
+  <div class="start-card">
+    <span class="badge">SỞ GD&ĐT CẦN THƠ 2024–2025</span>
+    <h1>ĐỀ SỐ 06<br>MÔN: ĐỊA LÍ</h1>
+    <p class="sub">Số câu hỏi: 28 câu – Thời gian làm bài: 50 phút</p>
+    <div class="info-grid">
+      <div class="info-box"><div class="lbl">Phần I</div><div class="val">18 câu MCQ</div></div>
+      <div class="info-box"><div class="lbl">Phần II</div><div class="val">4 câu Đúng/Sai</div></div>
+      <div class="info-box"><div class="lbl">Phần III</div><div class="val">6 câu Ngắn</div></div>
+      <div class="info-box"><div class="lbl">Thời gian</div><div class="val">50 phút</div></div>
+    </div>
+    <div class="rule-box">
+      <strong>Thang điểm:</strong><br>
+      • Phần I: 0,25đ/câu &nbsp;|&nbsp; Phần III: 0,25đ/câu<br>
+      • Phần II: 1 ý đúng→0,1đ | 2 ý→0,25đ | 3 ý→0,5đ | 4 ý→1,0đ<br>
+      • Câu hỏi được <strong>xáo trộn ngẫu nhiên</strong> khi làm lại.
+    </div>
+    <button class="btn btn-pri" onclick="startExam()">🚀 Bắt đầu làm bài</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examWrap" style="display:none;">
+  <div class="hdr">
+    <div class="hdr-info">
+      <h2>ĐỀ SỐ 06 – ĐỊA LÍ CẦN THƠ</h2>
+      <p>SỞ GD&ĐT CẦN THƠ 2024–2025</p>
+    </div>
+    <div class="timer" id="timerBox">
+      <div class="tlbl">Còn lại</div>
+      <div class="tval" id="timerVal">50:00</div>
+    </div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="container" id="examBody"></div>
+  <div class="footer">
+    <button class="btn btn-out" onclick="doRetake()">🔄 Làm lại</button>
+    <button class="btn btn-red" onclick="submitExam()">📋 Nộp bài</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="resultModal">
+  <div class="modal">
+    <h2>🎯 Kết quả bài thi</h2>
+    <div class="score-big" id="scoreBig"></div>
+    <div class="sc-grid" id="scGrid"></div>
+    <div id="timeInfo" style="font-size:.8rem;color:var(--muted);margin-bottom:14px;"></div>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:14px;">Cuộn xuống để xem đáp án chi tiết.</p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-out" style="flex:1" onclick="doRetake()">🔄 Làm lại</button>
+      <button class="btn btn-pri" style="flex:1" onclick="closeModal()">📖 Xem đáp án</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// ĐỀ SỐ 06 – CẦN THƠ 2024-2025
+// =========================================================
+
+/* ===== PHẦN I ===== */
+const P1 = [
+  {id:'1', q:'Tài nguyên rừng ở nước ta có đặc điểm nào sau đây?',
+   opts:['Rừng có nhiều sinh vật quý hiếm.','Chất lượng rừng phục hồi hoàn toàn.','Diện tích rừng không thay đổi.','Phần lớn diện tích là rừng giàu.'], ans:0},
+  {id:'2', q:'Đô thị nào sau đây thuộc loại đặc biệt?',
+   opts:['Hà Nội.','Huế.','Đà Nẵng.','Hải Phòng.'], ans:0},
+  {id:'3', q:'Dân số nước ta hiện nay',
+   opts:['ở nông thôn có số lượng ít hơn thành thị.','có nhiều thành phần dân tộc khác nhau.','chỉ phân bố ở vùng đồng bằng, ven biển.','quy mô lớn nhất khu vực Đông Nam Á.'], ans:1},
+  {id:'4', q:'Lao động thành thị nước ta hiện nay',
+   opts:['chưa qua đào tạo nghề nghiệp.','có số lượng ngày càng tăng.','thu nhập bình quân ở mức thấp.','chỉ hoạt động trong công nghiệp.'], ans:1},
+  {id:'5', q:'Ngành chiếm tỉ trọng lớn nhất trong cơ cấu giá trị sản xuất nông nghiệp nước ta hiện nay là',
+   opts:['lâm nghiệp.','chăn nuôi.','thủy sản.','trồng trọt.'], ans:3},
+  {id:'6', q:'Vị trí địa lí nước ta nằm ở',
+   opts:['vùng nội chí tuyến bán cầu Bắc.','rìa phía nam của vùng xích đạo.','rìa phía đông Thái Bình Dương.','phía nam khu vực Đông Nam Á.'], ans:0},
+  {id:'7', q:'Đặc điểm khí hậu của miền Nam Trung Bộ và Nam Bộ là',
+   opts:['nhiệt độ trung bình dưới 15°C.','biên độ nhiệt độ năm nhỏ.','mùa hạ khô nóng, không mưa.','mùa đông lạnh nhất cả nước.'], ans:1},
+  {id:'8', q:'Gió mùa đông thổi vào nước ta theo hướng',
+   opts:['tây bắc.','tây nam.','đông bắc.','đông nam.'], ans:2},
+  {id:'9', q:'Thuận lợi chủ yếu của nước ta để phát triển ngành nuôi trồng thủy sản nước ngọt là',
+   opts:['nhiều bãi triều rộng và đầm phá.','vịnh, bãi triều và rừng ngập mặn.','nhiều cửa sông rộng và gần nhau.','sông ngòi dày đặc và nhiều ao hồ.'], ans:3},
+  {id:'10', q:'Ngành nông nghiệp nước ta hiện nay phát triển theo hướng sản xuất hàng hóa do',
+   opts:['lao động có nhiều kinh nghiệm.','nhu cầu thị trường tăng nhanh.','điều kiện tự nhiên rất thuận lợi.','tăng cường bảo vệ môi trường.'], ans:1},
+  {id:'11', q:'Tác động lớn nhất của đô thị hóa đến phát triển kinh tế nước ta là',
+   opts:['tạo nhiều việc làm cho lao động.','lan tỏa lối sống văn minh hiện đại.','thúc đẩy chuyển dịch cơ cấu kinh tế.','nâng cao mức sống của người dân.'], ans:2},
+  {id:'12', q:'Nguyên nhân nào sau đây làm cho cơ cấu cây trồng và vật nuôi của nước ta đa dạng?',
+   opts:['Khí hậu có sự phân hóa.','Nguồn nước rất dồi dào.','Địa hình bằng phẳng.','Đất đai khá màu mỡ.'], ans:0},
+  {id:'13', q:'Cơ cấu lao động theo ngành kinh tế nước ta hiện nay có nhiều thay đổi chủ yếu do',
+   opts:['thúc đẩy quá trình công nghiệp hóa.','hình thành các khu kinh tế ven biển.','phát triển nhiều vùng chuyên canh.','tăng cường mở rộng các thành phố.'], ans:0},
+  {id:'14',
+   q:'Theo biểu đồ, nhận xét nào sau đây đúng về sự thay đổi tỉ trọng diện tích lúa cả năm phân theo mùa vụ của nước ta năm 2023 so với năm 2016?',
+   opts:['Lúa mùa và lúa hè thu luôn ổn định.','Lúa đông xuân và lúa mùa tăng.','Lúa hè thu và lúa mùa đều giảm.','Lúa hè thu giảm và luôn cao nhất.'],
+   hasPieChart:true, ans:2},
+  {id:'15', q:'Ý nghĩa quan trọng nhất về mặt xã hội của quá trình chuyển dịch cơ cấu kinh tế ở nước ta hiện nay là',
+   opts:['nâng cao năng lực cạnh tranh quốc tế.','khai thác hiệu quả nguồn lực tự nhiên.','thúc đẩy tăng trưởng kinh tế rất nhanh.','nâng cao chất lượng cuộc sống dân cư.'], ans:3},
+  {id:'16', q:'Khó khăn nào sau đây là chủ yếu đối với ngành nuôi trồng thủy sản nước ta hiện nay?',
+   opts:['Phần lớn người dân còn nuôi trồng theo lối truyền thống.','Môi trường vùng biển ngày càng bị ô nhiễm, suy thoái.','Nguồn giống thủy sản tự nhiên ở một số vùng khan hiếm.','Dịch vụ hỗ trợ kĩ thuật nuôi trồng thủy sản còn hạn chế.'], ans:1},
+  {id:'17', q:'Ý nghĩa chủ yếu của việc phát triển các vùng chuyên canh trong sản xuất nông nghiệp ở nước ta là',
+   opts:['hạn chế nạn du canh du cư, góp phần phân bố lại dân cư.','tạo việc làm mới, làm thay đổi cơ cấu kinh tế nông thôn.','khai thác tốt thế mạnh, tạo ra lượng nông sản hàng hóa lớn.','khai thác hợp lý tài nguyên khí hậu, bảo vệ môi trường.'], ans:2},
+  {id:'18', q:'Vùng nông nghiệp Đông Nam Bộ chuyên môn hóa sản xuất cây cao su dựa trên thuận lợi chủ yếu nào sau đây?',
+   opts:['Ít bị ảnh hưởng của các thiên tai, không có mùa đông lạnh.','Có nhiều cao nguyên xếp tầng, nền nhiệt cao quanh năm.','Nguồn nước dồi dào, lượng mưa trung bình năm khá lớn.','Diện tích đất ba dan và đất xám lớn, khí hậu cận xích đạo.'], ans:3}
+];
+
+/* ===== PHẦN II ===== */
+const P2 = [
+  {
+    id:'p2_1',
+    intro:`Cho đoạn thông tin sau:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Hiện nay, nước ta đã thành lập các vùng kinh tế - xã hội, vùng kinh tế trọng điểm góp phần phát huy tiềm năng và thế mạnh từng vùng. Với các hình thức tổ chức lãnh thổ nông nghiệp có hiệu quả như vùng chuyên canh, vùng nông nghiệp ứng dụng công nghệ cao. Ngoài ra các khu công nghiệp, khu chế xuất, công nghệ cao và các trung tâm thương mại, tài chính ngân hàng cũng được hình thành ở nhiều nơi.`,
+    items:[
+      {l:'a', t:'Hiện nay nước ta đã hình thành 6 vùng kinh tế - xã hội.'},
+      {l:'b', t:'Nội dung trên thể hiện sự chuyển dịch cơ cấu kinh tế theo thành phần.'},
+      {l:'c', t:'Canh tác nông nghiệp tại các vùng chuyên canh, vùng nông nghiệp ứng dụng công nghệ cao sẽ khắc phục tình trạng ô nhiễm môi trường.'},
+      {l:'d', t:'Sự chuyển dịch trên góp phần phát huy tối đa tiềm năng thế mạnh tổng hợp của từng vùng.'}
+    ],
+    ans:{a:'D',b:'S',c:'D',d:'D'}
+  },
+  {
+    id:'p2_2',
+    intro:`Cho đoạn thông tin sau:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Năm 2023, Việt Nam có số dân là 100,3 triệu người, tỉ lệ gia tăng dân số có xu hướng giảm nhưng mỗi năm dân số vẫn tăng thêm khoảng 1 triệu người. Phân bố dân cư ở nước ta không đồng đều giữa các khu vực, các địa phương gây sức ép lên vấn đề kinh tế - xã hội và môi trường. Số lượng và tỉ lệ người trên 65 tuổi trong dân số ngày càng tăng, đòi hỏi tăng chi phí cho an sinh xã hội và dịch vụ chăm sóc sức khỏe.`,
+    items:[
+      {l:'a', t:'Khu vực đồng bằng có mật độ dân số cao, trung du và miền núi có mật độ dân số thấp.'},
+      {l:'b', t:'Hiện nay, nước ta có cơ cấu dân số già và đang tạo sức ép rất lớn đối với nền kinh tế.'},
+      {l:'c', t:'Tỉ lệ gia tăng dân số giảm nhưng mỗi năm dân số vẫn tăng thêm khoảng 1 triệu người do quy mô dân số nước ta lớn.'},
+      {l:'d', t:'Để sử dụng hiệu quả nguồn lao động và tài nguyên thiên nhiên cần phải phân bố lại dân cư hợp lý giữa các vùng.'}
+    ],
+    ans:{a:'D',b:'S',c:'D',d:'D'}
+  },
+  {
+    id:'p2_3',
+    intro:`Cho biểu đồ <strong>Biểu đồ thể hiện cơ cấu GDP ở nước ta phân theo khu vực kinh tế giai đoạn 2010 – 2023</strong><br><em>(Nguồn: Niên giám thống kê Việt Nam 2023; NXB Thống kê, 2024)</em>`,
+    hasGDPStackedChart: true,
+    items:[
+      {l:'a', t:'Tỉ trọng GDP phân theo khu vực kinh tế ở nước ta luôn ổn định trong giai đoạn 2010 - 2023.'},
+      {l:'b', t:'Tỉ trọng GDP khu vực công nghiệp, xây dựng ở nước ta tăng trong giai đoạn 2010 - 2023.'},
+      {l:'c', t:'Năm 2023 so với năm 2010, tỉ trọng GDP khu vực công nghiệp, xây dựng tăng ít hơn khu vực dịch vụ.'},
+      {l:'d', t:'Khu vực dịch vụ chiếm tỉ trọng cao trong cơ cấu GDP do đây là nhóm ngành đa dạng và mang lại hiệu quả kinh tế cao.'}
+    ],
+    ans:{a:'S',b:'D',c:'S',d:'D'}
+  },
+  {
+    id:'p2_4',
+    intro:`Cho bảng số liệu:<br>
+<strong>Tỉ lệ thiếu việc làm trong độ tuổi lao động phân theo thành thị và nông thôn ở nước ta giai đoạn 2010 - 2023</strong>
+<table class="dtbl">
+<tr><th>Năm</th><th>Thành thị (%)</th><th>Nông thôn (%)</th></tr>
+<tr><td>2010</td><td>1,8</td><td>4,3</td></tr>
+<tr><td>2015</td><td>0,8</td><td>2,4</td></tr>
+<tr><td>2023</td><td>1,6</td><td>2,3</td></tr>
+</table>
+<em>(Nguồn: Niên giám thống kê Việt Nam 2023; NXB Thống kê, 2024)</em>`,
+    items:[
+      {l:'a', t:'Năm 2015 tỉ lệ thiếu việc làm ở thành thị thấp nhất.'},
+      {l:'b', t:'Tỉ lệ thiếu việc làm ở nông thôn và thành thị giảm liên tục trong giai đoạn 2010 - 2023.'},
+      {l:'c', t:'Tỉ lệ thiếu việc làm ở nông thôn còn cao là do không có các ngành công nghiệp, xây dựng và dịch vụ.'},
+      {l:'d', t:'Để giải quyết vấn đề thiếu việc làm ở nông thôn cần phải đa dạng hóa hoạt động kinh tế, phát triển các ngành thủ công, tiểu thủ công nghiệp.'}
+    ],
+    ans:{a:'D',b:'S',c:'S',d:'D'}
+  }
+];
+
+/* ===== PHẦN III ===== */
+const P3 = [
+  {
+    id:'s1',
+    q:'Năm 2023, tổng số dân thành phố Cần Thơ là 1258,9 nghìn người, trong đó số dân thành thị là 887,8 nghìn người. Hãy cho biết tỉ lệ dân thành thị của thành phố Cần Thơ trong tổng số dân là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).',
+    unit:'%', ans:'70.5',
+    exp:'Tỉ lệ = 887,8 ÷ 1258,9 × 100 ≈ <strong>70,5%</strong>'
+  },
+  {
+    id:'s2',
+    q:'Năm 2023, diện tích gieo trồng lạc của tỉnh Nghệ An là 10,1 nghìn ha, sản lượng đạt 280,3 nghìn tạ. Hãy cho biết năng suất lạc của tỉnh Nghệ An là bao nhiêu tạ/ha (làm tròn kết quả đến một chữ số thập phân).',
+    unit:'tạ/ha', ans:'27.8',
+    exp:'Năng suất = 280,3 ÷ 10,1 ≈ <strong>27,8 tạ/ha</strong>'
+  },
+  {
+    id:'s3',
+    q:'Tỉ lệ lực lượng lao động từ 15-64 tuổi ở nước ta là 52,2% trong tổng số 100,3 triệu người vào năm 2023. Hãy cho biết lực lượng lao động từ 15-64 tuổi của nước ta là bao nhiêu triệu người (làm tròn kết quả đến một chữ số thập phân).',
+    unit:'triệu người', ans:'52.4',
+    exp:'Lực lượng LĐ = 100,3 × 52,2 ÷ 100 = 52,3566 ≈ <strong>52,4 triệu người</strong>'
+  },
+  {
+    id:'s4',
+    q:`Cho bảng số liệu:<br><br>
+<strong>Diện tích và sản lượng gieo trồng lúa cả năm của tỉnh Thái Bình và Nam Định năm 2023</strong>
+<table class="dtbl">
+<tr><th>Tỉnh</th><th>Thái Bình</th><th>Nam Định</th></tr>
+<tr><td>Diện tích (Nghìn ha)</td><td>150,0</td><td>141,6</td></tr>
+<tr><td>Sản lượng (Nghìn tấn)</td><td>978,8</td><td>865,9</td></tr>
+</table>
+<em>(Nguồn: Niên giám thống kê Việt Nam 2023; NXB Thống kê, 2024)</em><br><br>
+Căn cứ vào bảng số liệu, hãy cho biết năng suất gieo trồng lúa cả năm của tỉnh Thái Bình lớn hơn tỉnh Nam Định là bao nhiêu tạ/ha (làm tròn kết quả đến hàng đơn vị).`,
+    unit:'tạ/ha', ans:'4',
+    exp:'Năng suất Thái Bình = 978,8÷150,0×10 ≈ 65,25 tạ/ha<br>Năng suất Nam Định = 865,9÷141,6×10 ≈ 61,15 tạ/ha<br>Chênh lệch = 65,25 − 61,15 ≈ <strong>4 tạ/ha</strong>'
+  },
+  {
+    id:'s5',
+    q:'Năm 2010, sản lượng thủy sản nuôi trồng vùng Đồng bằng sông Cửu Long là 1966 nghìn tấn, năm 2023 sản lượng thủy sản nuôi trồng là 3880 nghìn tấn. Hãy cho biết tốc độ tăng trưởng sản lượng thủy sản nuôi trồng năm 2023 là bao nhiêu phần trăm, lấy năm 2010 = 100% (làm tròn kết quả đến hàng đơn vị).',
+    unit:'%', ans:'197',
+    exp:'Tốc độ tăng trưởng = (3880 ÷ 1966) × 100 ≈ 197,4% ≈ <strong>197%</strong>'
+  },
+  {
+    id:'s6',
+    q:'Số dân nước ta năm 2023 là 100,3 triệu người, diện tích là 331,3 nghìn km². Hãy cho biết mật độ dân số nước ta là bao nhiêu người/km² (làm tròn kết quả đến hàng đơn vị).',
+    unit:'người/km²', ans:'303',
+    exp:'MĐDS = 100,3 × 1000 ÷ 331,3 ≈ 302,7 ≈ <strong>303 người/km²</strong>'
+  }
+];
+
+// =========================================================
+// BIỂU ĐỒ TRÒN LÚA (Câu 14) – Năm 2016 và 2023
+// =========================================================
+// Năm 2016: Đông xuân=40.4, Hè thu=37.2, Mùa=22.4
+// Năm 2023: Hè thu=36.8, Đông xuân=41.5, Mùa=21.7 (labels from image)
+// Colors: Đông xuân=white/hatch, Hè thu=dark/black, Mùa=dotted
+// Using distinct colors for clarity
+function buildRicePieCharts() {
+  // 2016: ĐX=40.4 (top-right area), HT=37.2 (bottom), Mùa=22.4 (top-left)
+  // From image labels: 22.4 top-left, 40.4 middle-right, 37.2 bottom
+  // 2023: 21.7 top-left, 41.5 middle-right, 36.8 bottom
+  const s16=[{v:40.4,c:'#4472C4',lb:'40,4'},{v:37.2,c:'#333',lb:'37,2'},{v:22.4,c:'#A9D18E',lb:'22,4'}];
+  const s23=[{v:41.5,c:'#4472C4',lb:'41,5'},{v:36.8,c:'#333',lb:'36,8'},{v:21.7,c:'#A9D18E',lb:'21,7'}];
+  return `<div class="chart-box">
+    <div class="chart-title">CƠ CẤU DIỆN TÍCH LÚA CẢ NĂM PHÂN THEO MÙA VỤ CỦA NƯỚC TA NĂM 2016 VÀ NĂM 2023 (%)</div>
+    <div class="chart-src">(Nguồn số liệu theo Niên giám thống kê Việt Nam 2023, NXB Thống kê, 2024)</div>
+    <div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;align-items:center;">
+      <div style="text-align:center;">${makePie(s16,'r16',175)}<div style="font-weight:800;font-size:.84rem;margin-top:5px;">Năm 2016</div></div>
+      <div style="text-align:center;">${makePie(s23,'r23',175)}<div style="font-weight:800;font-size:.84rem;margin-top:5px;">Năm 2023</div></div>
+    </div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-clr" style="background:#4472C4;"></div>Lúa đông xuân</div>
+      <div class="leg-item"><div class="leg-clr" style="background:#333;"></div>Lúa hè thu</div>
+      <div class="leg-item"><div class="leg-clr" style="background:#A9D18E;border:1px solid #aaa;"></div>Lúa mùa</div>
+    </div>
+  </div>`;
+}
+
+// =========================================================
+// BIỂU ĐỒ STACKED BAR – GDP theo khu vực KT (Câu P2-3)
+// =========================================================
+// Data from image:
+// 2010: NLN-TS=15.4, CN-XD=33, DV=40.6, Thuế=11
+// 2015: NLN-TS=14.5, CN-XD=34.3, DV=42.2, Thuế=9.1(approx 8.9)
+// 2020: NLN-TS=12.7, CN-XD=36.7, DV=41.8, Thuế=8.8
+// 2023: NLN-TS=12, CN-XD=37.1, DV=42.5, Thuế=8.4
+function buildGDPStackedChart() {
+  const years=[2010,2015,2020,2023];
+  // [NLN, CN, DV, Thue]
+  const data=[
+    [15.4, 33, 40.6, 11],
+    [14.5, 34.3, 42.2, 9.1],
+    [12.7, 36.7, 41.8, 8.8],
+    [12, 37.1, 42.5, 8.4]
+  ];
+  const colors=['#70AD47','#4472C4','#ED7D31','#FFC000'];
+  const labels=['Nông nghiệp, lâm nghiệp, thủy sản','Công nghiệp, xây dựng','Dịch vụ','Thuế sản phẩm trừ trợ cấp sản phẩm'];
+  const W=520,H=280,pad={t:20,r:20,b:50,l:45};
+  const dw=W-pad.l-pad.r, dh=H-pad.t-pad.b;
+  const bw=dw/years.length*0.5;
+  let bars='',xlbls='',yticks='';
+
+  // Y axis ticks 0,20,40,60,80,100
+  for(let v=0;v<=100;v+=20){
+    const y=pad.t+dh*(1-v/100);
+    yticks+=`<line x1="${pad.l-3}" y1="${y.toFixed(1)}" x2="${W-pad.r}" y2="${y.toFixed(1)}" stroke="#e5e7eb" stroke-width="${v===0?1.5:1}"/>`;
+    yticks+=`<text x="${pad.l-6}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#777">${v}%</text>`;
+  }
+
+  years.forEach((yr,gi)=>{
+    const cx=pad.l+dw*(gi+0.5)/years.length;
+    const x=cx-bw/2;
+    let yBot=pad.t+dh;
+    data[gi].forEach((val,li)=>{
+      const bh=dh*val/100;
+      yBot-=bh;
+      bars+=`<rect x="${x.toFixed(1)}" y="${yBot.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${colors[li]}" stroke="#fff" stroke-width="1"/>`;
+      // label inside bar if tall enough
+      if(bh>14){
+        const ly=yBot+bh/2;
+        bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">${val}</text>`;
+      }
+    });
+    xlbls+=`<text x="${cx.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#333">${yr}</text>`;
+  });
+
+  // Legend
+  const legItems=labels.map((l,i)=>`<div class="leg-item"><div class="leg-clr" style="background:${colors[i]};"></div>${l}</div>`).join('');
+
+  return `<div class="chart-box">
+    <div class="chart-title" style="font-size:.76rem;">BIỂU ĐỒ THỂ HIỆN CƠ CẤU GDP Ở NƯỚC TA PHÂN THEO KHU VỰC KINH TẾ GIAI ĐOẠN 2010 – 2023</div>
+    <div class="chart-src">(Nguồn: Niên giám thống kê Việt Nam 2023; NXB Thống kê, 2024)</div>
+    <div style="text-align:left;padding-left:8px;font-size:.7rem;color:#666;margin-bottom:2px;">%</div>
+    <div style="overflow-x:auto;">
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;">
+      ${yticks}
+      <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+dh}" stroke="#999" stroke-width="1.5"/>
+      <line x1="${pad.l}" y1="${pad.t+dh}" x2="${W-pad.r}" y2="${pad.t+dh}" stroke="#999" stroke-width="1.5"/>
+      ${bars}${xlbls}
+    </svg>
+    </div>
+    <div class="legend" style="flex-direction:column;align-items:flex-start;padding-left:20px;">${legItems}</div>
+  </div>`;
+}
+
+function makePie(slices,sfx,sz=175){
+  const total=slices.reduce((s,d)=>s+d.v,0);
+  let ang=-Math.PI/2,paths='',txts='';
+  const cx=sz/2,cy=sz/2,r=sz/2-12;
+  for(const d of slices){
+    const a=(d.v/total)*2*Math.PI,ea=ang+a;
+    const x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang);
+    const x2=cx+r*Math.cos(ea),y2=cy+r*Math.sin(ea);
+    const lg=a>Math.PI?1:0;
+    const mx=ang+a/2;
+    const lx=cx+(r*.63)*Math.cos(mx),ly=cy+(r*.63)*Math.sin(mx);
+    paths+=`<path d="M${cx},${cy}L${x1.toFixed(1)},${y1.toFixed(1)}A${r},${r} 0 ${lg},1 ${x2.toFixed(1)},${y2.toFixed(1)}Z" fill="${d.c}" stroke="#fff" stroke-width="2"/>`;
+    txts+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="bold" fill="#fff">${d.lb}</text>`;
+    ang=ea;
+  }
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${paths}${txts}</svg>`;
+}
+
+// =========================================================
+// STATE & LOGIC
+// =========================================================
+let st={p1:[],p2:[],p3:[],a1:{},a2:{},a3:{},submitted:false,timeLeft:50*60,timer:null};
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function startExam(){
+  document.getElementById('startWrap').style.display='none';
+  document.getElementById('examWrap').style.display='block';
+  st.p1=shuffle(P1); st.p2=shuffle(P2); st.p3=[...P3];
+  st.a1={}; st.a2={}; st.a3={};
+  st.submitted=false; st.timeLeft=50*60;
+  P2.forEach(q=>{st.a2[q.id]={a:null,b:null,c:null,d:null};});
+  P3.forEach(q=>{st.a3[q.id]='';});
+  renderExam();
+  clearInterval(st.timer);
+  st.timer=setInterval(()=>{
+    st.timeLeft--;
+    const m=Math.floor(st.timeLeft/60),s=st.timeLeft%60;
+    document.getElementById('timerVal').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    const tb=document.getElementById('timerBox');
+    tb.className='timer';
+    if(st.timeLeft<=300)tb.classList.add('danger');
+    else if(st.timeLeft<=600)tb.classList.add('warn');
+    updateProg();
+    if(st.timeLeft<=0){clearInterval(st.timer);submitExam(true);}
+  },1000);
+}
+
+function updateProg(){
+  const tot=st.p1.length+st.p2.length+st.p3.length;
+  const done=Object.keys(st.a1).length
+    +st.p2.filter(q=>Object.values(st.a2[q.id]||{}).some(v=>v!==null)).length
+    +st.p3.filter(q=>(st.a3[q.id]||'').trim()!=='').length;
+  document.getElementById('progFill').style.width=(done/tot*100)+'%';
+}
+
+function renderExam(){
+  const KEYS=['A','B','C','D'];
+  let html='';
+
+  // PHẦN I
+  html+=`<div class="sec-head">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn</div>
+  <div class="sec-sub">Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi thí sinh chỉ chọn <strong>1 phương án</strong>. (0,25 điểm/câu)</div>`;
+
+  st.p1.forEach((q,i)=>{
+    html+=`<div class="qcard" id="card_${q.id}">
+      <div class="qhdr"><span class="qnum">Câu ${i+1}</span><span class="qtxt">${q.q}</span></div>`;
+    if(q.hasPieChart) html+=buildRicePieCharts();
+    html+=`<div class="opts">`;
+    q.opts.forEach((o,oi)=>{
+      html+=`<button class="opt" id="opt_${q.id}_${oi}" onclick="pickP1('${q.id}',${oi})"><span class="opt-k">${KEYS[oi]}.</span><span>${o}</span></button>`;
+    });
+    html+=`</div><div class="exp" id="exp_${q.id}"></div></div>`;
+  });
+
+  // PHẦN II
+  html+=`<div class="sec-head">PHẦN II. Trắc nghiệm đúng sai</div>
+  <div class="sec-sub">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn <strong>Đúng hoặc Sai</strong>.<br>
+  1 ý đúng: 0,1đ | 2 ý đúng: 0,25đ | 3 ý đúng: 0,5đ | 4 ý đúng: 1,0đ</div>`;
+
+  st.p2.forEach((q,i)=>{
+    html+=`<div class="qcard" id="card_${q.id}">
+      <div class="qhdr"><span class="qnum">Câu ${i+1}</span><span class="qtxt"></span></div>
+      <div class="info-blk">${q.intro}</div>`;
+    if(q.hasGDPStackedChart) html+=buildGDPStackedChart();
+    html+=`<table class="tf-table">
+      <tr><th style="width:32px;">Ý</th><th>Nội dung</th><th style="width:60px;">Đúng</th><th style="width:60px;">Sai</th></tr>`;
+    q.items.forEach(it=>{
+      html+=`<tr>
+        <td class="tf-lbl">${it.l})</td>
+        <td>${it.t}</td>
+        <td><button class="tf-btn" id="tf_${q.id}_${it.l}_D" onclick="pickTF('${q.id}','${it.l}','D')">Đ</button></td>
+        <td><button class="tf-btn" id="tf_${q.id}_${it.l}_S" onclick="pickTF('${q.id}','${it.l}','S')">S</button></td>
+      </tr>`;
+    });
+    html+=`</table><div class="exp" id="exp_${q.id}"></div></div>`;
+  });
+
+  // PHẦN III
+  html+=`<div class="sec-head">PHẦN III. Trả lời ngắn</div>
+  <div class="sec-sub">Thí sinh trả lời từ câu 1 đến câu 6. (0,25 điểm/câu)</div>`;
+
+  st.p3.forEach((q,i)=>{
+    html+=`<div class="qcard" id="card_${q.id}">
+      <div class="qhdr"><span class="qnum">Câu ${i+1}</span><span class="qtxt" style="flex:1;">${q.q}</span></div>
+      <div class="short-row">
+        <strong style="font-size:.84rem;">Đáp án:</strong>
+        <input class="short-inp" id="si_${q.id}" placeholder="Nhập đáp án…" oninput="pickP3('${q.id}',this.value)" value="${st.a3[q.id]||''}">
+        <span style="font-size:.79rem;color:var(--muted);">${q.unit}</span>
+        <span class="hint" id="hint_${q.id}"></span>
+      </div>
+      <div class="exp" id="exp_${q.id}"></div>
+    </div>`;
+  });
+
+  document.getElementById('examBody').innerHTML=html;
+}
+
+function pickP1(id,oi){
+  if(st.submitted)return;
+  st.a1[id]=oi;
+  for(let i=0;i<4;i++){const b=document.getElementById(`opt_${id}_${i}`);if(b)b.classList.toggle('sel',i===oi);}
+  updateProg();
+}
+function pickTF(id,l,v){
+  if(st.submitted)return;
+  if(!st.a2[id])st.a2[id]={a:null,b:null,c:null,d:null};
+  st.a2[id][l]=st.a2[id][l]===v?null:v;
+  const cur=st.a2[id][l];
+  ['D','S'].forEach(x=>{const b=document.getElementById(`tf_${id}_${l}_${x}`);if(b){b.className='tf-btn';if(cur===x)b.classList.add(x==='D'?'d':'s');}});
+  updateProg();
+}
+function pickP3(id,v){st.a3[id]=v;updateProg();}
+
+function submitExam(auto=false){
+  if(st.submitted)return;
+  if(!auto){
+    const tot=st.p1.length+st.p2.length+st.p3.length;
+    const done=Object.keys(st.a1).length+st.p2.filter(q=>Object.values(st.a2[q.id]||{}).some(v=>v!==null)).length+st.p3.filter(q=>(st.a3[q.id]||'').trim()!=='').length;
+    if(done<tot&&!confirm(`Còn ${tot-done} câu chưa trả lời. Bạn có muốn nộp bài?`))return;
+  }
+  clearInterval(st.timer);
+  st.submitted=true;
+  const KEYS=['A','B','C','D'];
+  const scTbl={1:0.1,2:0.25,3:0.5,4:1.0};
+  let s1=0,s2=0,s3=0;
+  const used=50*60-st.timeLeft;
+
+  // P1
+  st.p1.forEach(q=>{
+    const ua=st.a1[q.id],ca=q.ans;
+    for(let i=0;i<4;i++){
+      const b=document.getElementById(`opt_${q.id}_${i}`);
+      if(!b)continue; b.onclick=null; b.style.cursor='default'; b.classList.remove('sel');
+      if(i===ca)b.classList.add('ok');
+      else if(i===ua&&i!==ca)b.classList.add('err');
+    }
+    if(ua===ca)s1+=0.25;
+    document.getElementById(`card_${q.id}`).classList.add(ua===ca?'c-ok':'c-err');
+    const ex=document.getElementById(`exp_${q.id}`);
+    if(ex){ex.innerHTML=`<strong>Đáp án đúng: ${KEYS[ca]}.</strong> ${q.opts[ca]}`;ex.classList.add('show');}
+  });
+
+  // P2
+  st.p2.forEach(q=>{
+    const ua=st.a2[q.id]||{};
+    let correct=0;
+    q.items.forEach(it=>{
+      const cv=q.ans[it.l],uv=ua[it.l];
+      ['D','S'].forEach(x=>{const b=document.getElementById(`tf_${q.id}_${it.l}_${x}`);if(b)b.onclick=null;});
+      if(uv===cv){
+        correct++;
+        const b=document.getElementById(`tf_${q.id}_${it.l}_${cv}`);
+        if(b)b.className='tf-btn tf-ok';
+      } else {
+        const cb=document.getElementById(`tf_${q.id}_${it.l}_${cv}`);
+        if(cb)cb.className='tf-btn tf-ok';
+        if(uv){const xb=document.getElementById(`tf_${q.id}_${it.l}_${uv}`);if(xb)xb.className='tf-btn tf-err';}
+      }
+    });
+    const qs=scTbl[correct]||0; s2+=qs;
+    document.getElementById(`card_${q.id}`).classList.add(correct===4?'c-ok':correct===0?'c-err':'c-par');
+    const ex=document.getElementById(`exp_${q.id}`);
+    if(ex){
+      const det=q.items.map(it=>`${it.l}) <strong>${q.ans[it.l]}</strong>`).join(' | ');
+      ex.innerHTML=`<strong>Đáp án:</strong> ${det} &nbsp;—&nbsp; <strong>Điểm: ${qs.toFixed(2)}</strong>`;
+      ex.classList.add('show');
+    }
+  });
+
+  // P3
+  st.p3.forEach(q=>{
+    const uv=(st.a3[q.id]||'').trim().replace(',','.');
+    const cv=q.ans.replace(',','.');
+    const ok=parseFloat(uv)===parseFloat(cv);
+    if(ok)s3+=0.25;
+    const inp=document.getElementById(`si_${q.id}`);
+    const hint=document.getElementById(`hint_${q.id}`);
+    if(inp){inp.disabled=true;inp.classList.add(ok?'ok':'err');}
+    if(hint){hint.className='hint '+(ok?'ok':'err');hint.innerHTML=ok?'✓ Đúng':`✗ Sai — ĐA: <strong>${q.ans} ${q.unit}</strong>`;}
+    document.getElementById(`card_${q.id}`).classList.add(ok?'c-ok':'c-err');
+    const ex=document.getElementById(`exp_${q.id}`);
+    if(ex){ex.innerHTML=`<strong>Hướng dẫn:</strong><br>${q.exp}`;ex.classList.add('show');}
+  });
+
+  const total=(s1+s2+s3).toFixed(2);
+  const um=Math.floor(used/60),us=used%60;
+  document.getElementById('scoreBig').textContent=`${total} / 10`;
+  document.getElementById('scGrid').innerHTML=`
+    <div class="sc-box"><div class="v">${s1.toFixed(2)}</div><div class="l">Phần I (max 4,5)</div></div>
+    <div class="sc-box"><div class="v">${s2.toFixed(2)}</div><div class="l">Phần II (max 4,0)</div></div>
+    <div class="sc-box"><div class="v">${s3.toFixed(2)}</div><div class="l">Phần III (max 1,5)</div></div>`;
+  document.getElementById('timeInfo').textContent=`⏱ Thời gian làm bài: ${String(um).padStart(2,'0')}:${String(us).padStart(2,'0')}`;
+  document.getElementById('resultModal').classList.add('show');
+}
+
+function closeModal(){document.getElementById('resultModal').classList.remove('show');}
+function doRetake(){
+  if(confirm('Làm lại bài thi? Câu hỏi sẽ được xáo trộn lại.')){
+    clearInterval(st.timer);
+    document.getElementById('resultModal').classList.remove('show');
+    startExam();
+    window.scrollTo(0,0);
+  }
+}
+</script>
+</body>
+</html>
+
